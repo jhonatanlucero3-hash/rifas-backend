@@ -6,6 +6,7 @@ const connectDB = require("./config-db");
 const raffleRoutes = require("./routes-raffles");
 const participantRoutes = require("./routes-participants");
 const adminRoutes = require("./routes-admin");
+const ensureAdminExists = require("./utils-ensureAdmin");
 
 const app = express();
 
@@ -40,7 +41,8 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 4000;
 
 connectDB()
-  .then(() => {
+  .then(async () => {
+    await ensureAdminExists();
     app.listen(PORT, () => {
       console.log(`[Servidor] escuchando en el puerto ${PORT}`);
     });
